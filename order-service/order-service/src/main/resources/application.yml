@@ -1,0 +1,17 @@
+#  Ce fichier permet a order-service de s'enregistrer automatiquement dans Consul.
+#  Il aura un nom order-service et un port 8082.
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-service
+
+  cloud:
+    consul:
+      host: localhost
+      port: 8500
+      discovery:
+        service-name: ${spring.application.name}
+        register: true
+        prefer-ip-address: true
